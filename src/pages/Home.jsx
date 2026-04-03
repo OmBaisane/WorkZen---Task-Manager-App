@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import FilterBar from "../components/FilterBar";
 import TaskInput from "../components/TaskInput";
 import TaskList from "../components/TaskList";
+import { Link } from "react-router-dom";
 
 function Home() {
   const [task, setTask] = useState({
@@ -82,12 +83,20 @@ function Home() {
       <div
         className={`w-full max-w-md p-6 rounded-2xl shadow-lg ${darkMode ? "bg-gray-800" : "bg-white"}`}
       >
-        <button
-          onClick={() => setDarkMode(!darkMode)}
-          className="flex justify-self-end mb-4 px-3 py-1 rounded cursor-pointer text-white bg-gray-400 hover:bg-gray-500 active:scale-95 transition"
-        >
-          {darkMode ? "Light" : "Dark"}
-        </button>
+        <div className="flex justify-between mb-2">
+          <Link
+            to="/about"
+            className="px-3 py-1 bg-blue-500 text-white rounded-lg hover:bg-blue-600 active:scale-95 transition"
+          >
+            About
+          </Link>
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className="px-3 py-1 bg-blue-500 text-white rounded-lg cursor-pointer hover:bg-blue-600 active:scale-95 transition"
+          >
+            {darkMode ? "Light" : "Dark"}
+          </button>
+        </div>
         <h2
           className={`text-3xl font-bold text-center mb-6 ${darkMode ? "text-gray-300" : "text-gray-800"}`}
         >
